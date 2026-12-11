@@ -77,7 +77,7 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
       <Card>
         <CardHeader>
           <CardTitle>Month-by-month payslips</CardTitle>
-          <CardDescription>Every month of the financial year: pay changes, the hike and the bonus month.</CardDescription>
+          <CardDescription>Every month of the financial year: pay changes, the hike and the bonus month. Employer NPS goes into your NPS account and is not included in gross or net pay.</CardDescription>
           <CardAction>
             <FySwitcher model={model} value={fyIdx} onChange={setFyIdx} />
           </CardAction>
@@ -103,7 +103,7 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
               </Button>
             )}
           </div>
-          <Table className="min-w-[760px] text-[13px]">
+          <Table className="min-w-[860px] text-[13px]">
             <TableHeader>
               <TableRow>
                 <TableHead>Month</TableHead>
@@ -111,6 +111,7 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
                 <TableHead className="text-right">HRA</TableHead>
                 <TableHead className="text-right">Bonus</TableHead>
                 <TableHead className="text-right">Gross</TableHead>
+                <TableHead className="text-right">Employer NPS</TableHead>
                 <TableHead className="text-right">EPF</TableHead>
                 <TableHead className="text-right">Prof. tax</TableHead>
                 <TableHead className="text-right">TDS</TableHead>
@@ -140,6 +141,7 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
                   <TableCell className="text-right"><Amount value={m.hra} /></TableCell>
                   <TableCell className="text-right"><Amount value={m.bonus} tone="bonus" /></TableCell>
                   <TableCell className="text-right font-medium"><Amount value={m.gross} /></TableCell>
+                  <TableCell className="text-right"><Amount value={m.employerNps} /></TableCell>
                   <TableCell className="text-right"><Amount value={m.employeePf} negate tone="deduction" /></TableCell>
                   <TableCell className="text-right"><Amount value={m.professionalTax} negate tone="deduction" /></TableCell>
                   <TableCell className="text-right">
@@ -172,6 +174,7 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
                 <TableCell className="text-right"><Amount value={total((r) => r.hra)} /></TableCell>
                 <TableCell className="text-right"><Amount value={total((r) => r.bonus)} tone="bonus" /></TableCell>
                 <TableCell className="text-right"><Amount value={total((r) => r.gross)} /></TableCell>
+                <TableCell className="text-right"><Amount value={fy.employerNps} /></TableCell>
                 <TableCell className="text-right"><Amount value={fy.employeePf} negate tone="deduction" /></TableCell>
                 <TableCell className="text-right"><Amount value={fy.professionalTax} negate tone="deduction" /></TableCell>
                 <TableCell className="text-right"><Amount value={fy.totalTds} negate tone="tax" /></TableCell>

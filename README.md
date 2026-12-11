@@ -12,7 +12,7 @@ for one CTC year is paid (and taxed) in the next February.
 | --- | --- |
 | Overview | 24-month chart of where pay goes, both bonus-month payslips, and a CTC-year vs FY timeline |
 | Pay timeline | Your pay changes in the first FY as connected, editable cards, plus a colour-coded Apr–Mar band and the hikes that follow |
-| Monthly | Every payslip for each FY: base, HRA, bonus, EPF, PT, TDS, net. Pay changes are marked, actual TDS can be entered, and any refund or tax due at filing is shown |
+| Monthly | Every payslip for each FY: base, HRA, bonus, employer NPS, EPF, PT, TDS, net. Employer NPS goes to your NPS account and is excluded from gross and net pay. Pay changes are marked, actual TDS can be entered, and any refund or tax due at filing is shown |
 | CTC | CTC 2026 vs 2027 by component, and how each part reaches you |
 | EPF & NPS | Monthly contributions, running balances with EPF interest and NPS returns, and a 2–40 year projection |
 | Tax | FY vs FY tax build-up, plus the slab-by-slab working and your real marginal rate |

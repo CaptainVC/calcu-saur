@@ -178,7 +178,7 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
                 </TableRow>
               ))}
             </TableBody>
-            <TableFooter>
+            <TableFooter className="border-t-2 border-t-foreground/30">
               <TableRow>
                 <TableCell className="font-semibold">Total {fy.shortLabel}</TableCell>
                 <TableCell className="text-right"><Amount value={total((r) => r.base)} /></TableCell>

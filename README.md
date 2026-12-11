@@ -1,0 +1,47 @@
+# Salary, Bonus & Tax Planner (India · new tax regime)
+
+Open **`salary-calculator.html`**, a single self-contained file that works offline from disk.
+
+It models two financial years of pay where the **CTC year (Feb–Jan)** and the
+**tax year (Apr–Mar)** don't line up: the hike lands in February, and the bonus
+for one CTC year is paid (and taxed) in the next February.
+
+## What's in it
+
+| Tab | What it answers |
+| --- | --- |
+| Overview | 24-month chart of where pay goes, both bonus-month payslips, and a CTC-year vs FY timeline |
+| Pay timeline | Your pay changes in the first FY as connected, editable cards, plus a colour-coded Apr–Mar band and the hikes that follow |
+| Monthly | Every payslip for each FY: base, HRA, bonus, EPF, PT, TDS, net. Pay changes are marked, actual TDS can be entered, and any refund or tax due at filing is shown |
+| CTC | CTC 2026 vs 2027 by component, and how each part reaches you |
+| EPF & NPS | Monthly contributions, running balances with EPF interest and NPS returns, and a 2–40 year projection |
+| Tax | FY vs FY tax build-up, plus the slab-by-slab working and your real marginal rate |
+| Scenarios | Hike × rating × company score grid |
+| Tax rules | Editable slabs, surcharge, rebate, standard deduction, NPS cap, ₹7.5 L perquisite limit |
+| How it works | Formulas and assumptions, using your own numbers |
+
+### Matching your real pay
+
+- **Pay timeline** tab: one card per pay change in the first FY (base, HRA %, employer NPS %, target bonus %, from a given month), linked by arrows that show what changed.
+  The last card carries into later years with the hikes on top. Nothing before April of the first FY is tracked.
+- **Payslip TDS** (Monthly tab → *Enter TDS from your payslips*): type the actual TDS for months you've been paid. The remaining months
+  are re-estimated the way payroll does it: the year's projected tax, less TDS so far, spread over the months left.
+- **Bonus basis** per CTC year: the pre-hike base at the end of the CTC year (default), pro-rated across pay changes, or a custom base.
+- The *this month* card and the "Now" markers follow today's date.
+
+Inputs auto-save to `localStorage`. Saved inputs from the old v1 page are imported on first open.
+
+## Development
+
+Built with Vite, React 19, Tailwind v4 and shadcn/ui (`ui-sdk` base, Nova preset).
+
+```bash
+npm install
+npm run dev        # live dev server
+npm test           # engine tests, incl. 500-case parity check against v1
+npm run build      # type-check, build, refresh salary-calculator.html
+```
+
+- `src/lib/`: pure calculation engine (`tax.ts`, `payroll.ts`, `retirement.ts`, `scenarios.ts`, `storage.ts`)
+- `src/components/`: UI (`inputs-panel.tsx`, `summary.tsx`, `tabs/*`)
+- `legacy/salary-calculator.v1.html`: the original single-file version, kept for reference

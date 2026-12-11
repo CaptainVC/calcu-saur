@@ -39,6 +39,7 @@ function FyComparison({ model, inputs }: { model: Model; inputs: Inputs }) {
     { label: "Average tax per month", get: (f) => f.taxTotal / 12, kind: "sub" },
     { label: "Employee EPF", get: (f) => f.employeePf, negate: true, tone: "deduction" },
     { label: "Professional tax", get: (f) => f.professionalTax, negate: true, tone: "deduction" },
+    { label: "Share contribution", get: (f) => f.shareContribution, negate: true, tone: "deduction" },
     { label: "Take-home for the year", get: (f) => f.takeHome, kind: "grand", tone: "positive" },
   ]
   const [a, b] = model.fy

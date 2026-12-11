@@ -13,6 +13,7 @@ const close = (a: number, b: number, tol = 0.01) => expect(Math.abs(a - b)).toBe
 /** One structure for the whole year — the only shape the v1 calculator understood. */
 const flat = (p: Partial<PayPeriod> = {}, rest: Partial<Inputs> = {}): Inputs => ({
   ...DEFAULT_INPUTS,
+  sharePlanEnabled: false,
   ...rest,
   payPeriods: [{ fromMonth: 0, label: "", base: 900000, hraPct: 74, employerNpsPct: 14, targetBonusPct: 33, ...p }],
 })
@@ -236,6 +237,38 @@ describe("monthly schedule", () => {
     }
   })
 
+  describe("employee share program", () => {
+    it("deducts exactly ₹10,000 in each of Jan–Nov 2027 without changing tax", () => {
+      const enabled = buildModel(DEFAULT_INPUTS)
+      const disabled = buildModel({ ...DEFAULT_INPUTS, sharePlanEnabled: false })
+      for (let fyIndex = 0; fyIndex < 2; fyIndex++) {
+        const fy = enabled.fy[fyIndex]
+        const baseline = disabled.fy[fyIndex]
+        fy.months.forEach((month, i) => {
+          const expected = fyIndex === 0 ? (i >= 9 ? 10000 : 0) : (i <= 7 ? 10000 : 0)
+          expect(month.shareContribution).toBe(expected)
+          close(baseline.months[i].net - month.net, expected)
+          close(month.salaryTds + month.bonusTds, baseline.months[i].salaryTds + baseline.months[i].bonusTds)
+        })
+        expect(fy.shareContribution).toBe(fyIndex === 0 ? 30000 : 80000)
+        close(baseline.takeHome - fy.takeHome, fy.shareContribution)
+        close(fy.netFromPayroll - fy.balanceAtFiling, fy.takeHome)
+        expect(fy.taxableIncome).toBe(baseline.taxableIncome)
+        expect(fy.taxTotal).toBe(baseline.taxTotal)
+      }
+    })
+
+    it("uses calendar dates even when the model starts in a different financial year", () => {
+      const model = buildModel({ ...DEFAULT_INPUTS, startYear: 2027 })
+      expect(model.fy[0].shareContribution).toBe(80000)
+      expect(model.fy[1].shareContribution).toBe(0)
+      expect(model.fy[0].months[8].label).toBe("Dec 2027")
+      expect(model.fy[0].months[8].shareContribution).toBe(0)
+      expect(model.fy[0].months[9].label).toBe("Jan 2028")
+      expect(model.fy[0].months[9].shareContribution).toBe(0)
+    })
+  })
+
   it("reports a refund when payslip TDS exceeds the tax", () => {
     const m = buildModel({ ...DEFAULT_INPUTS, tdsActuals: [Array(12).fill(60000), Array(12).fill(null)] })
     expect(m.fy[0].balanceAtFiling).toBeLessThan(0)
@@ -313,5 +346,10 @@ describe("storage", () => {
     actuals[0][3] = 12345
     const inputs = { ...DEFAULT_INPUTS, tdsActuals: actuals }
     expect(sanitise(JSON.parse(JSON.stringify(inputs)))).toEqual(inputs)
+  })
+
+  it("defaults the share program on for old saved inputs and preserves an explicit opt-out", () => {
+    expect(sanitise({}).sharePlanEnabled).toBe(true)
+    expect(sanitise({ sharePlanEnabled: false }).sharePlanEnabled).toBe(false)
   })
 })

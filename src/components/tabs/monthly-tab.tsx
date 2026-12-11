@@ -12,7 +12,7 @@ import { Table, TableBody, TableCell, TableFooter, TableHead, TableHeader, Table
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { inr } from "@/lib/format"
 import type { InputsApi } from "@/hooks/use-inputs"
-import { currentMonthIndex, type FyResult, type Model } from "@/lib/payroll"
+import { currentMonthIndex, SHARE_PLAN, type FyResult, type Model } from "@/lib/payroll"
 
 export function YearSwitcher({ labels, value, onChange }: { labels: string[]; value: number; onChange: (i: number) => void }) {
   return (
@@ -83,6 +83,15 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
           </CardAction>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
+          <div className="rounded-lg border border-dashed px-3 py-2">
+            <SwitchField
+              id="share-plan"
+              label="employee share program"
+              checked={api.inputs.sharePlanEnabled}
+              onChange={(enabled) => api.set("sharePlanEnabled", enabled)}
+              hint={`${inr(SHARE_PLAN.monthlyContribution)} per month from Jan to Nov 2027, after tax. Shares are expected in your demat account in ${SHARE_PLAN.credit}; their value is not modelled.`}
+            />
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed px-3 py-2">
             <div className="min-w-64 flex-1">
               <SwitchField
@@ -114,6 +123,7 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
                 <TableHead className="text-right">Employer NPS</TableHead>
                 <TableHead className="text-right">EPF</TableHead>
                 <TableHead className="text-right">Prof. tax</TableHead>
+                <TableHead className="text-right">Shares</TableHead>
                 <TableHead className="text-right">TDS</TableHead>
                 <TableHead className="text-right">Net in-hand</TableHead>
               </TableRow>
@@ -144,6 +154,7 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
                   <TableCell className="text-right"><Amount value={m.employerNps} /></TableCell>
                   <TableCell className="text-right"><Amount value={m.employeePf} negate tone="deduction" /></TableCell>
                   <TableCell className="text-right"><Amount value={m.professionalTax} negate tone="deduction" /></TableCell>
+                  <TableCell className="text-right"><Amount value={m.shareContribution} negate tone="deduction" /></TableCell>
                   <TableCell className="text-right">
                     {editing ? (
                       <NumberInput
@@ -177,6 +188,7 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
                 <TableCell className="text-right"><Amount value={fy.employerNps} /></TableCell>
                 <TableCell className="text-right"><Amount value={fy.employeePf} negate tone="deduction" /></TableCell>
                 <TableCell className="text-right"><Amount value={fy.professionalTax} negate tone="deduction" /></TableCell>
+                <TableCell className="text-right"><Amount value={fy.shareContribution} negate tone="deduction" /></TableCell>
                 <TableCell className="text-right"><Amount value={fy.totalTds} negate tone="tax" /></TableCell>
                 <TableCell className="text-right font-semibold"><Amount value={fy.netFromPayroll} tone="positive" /></TableCell>
               </TableRow>

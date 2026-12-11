@@ -101,6 +101,7 @@ export function sanitise(raw: unknown): Inputs {
     hikeMonth: month(raw.hikeMonth, d.hikeMonth),
     bonusMonth: month(raw.bonusMonth, d.bonusMonth),
     bonusTdsMode: raw.bonusTdsMode === "spread" ? "spread" : "single",
+    sharePlanEnabled: typeof raw.sharePlanEnabled === "boolean" ? raw.sharePlanEnabled : d.sharePlanEnabled,
     tdsActuals: sanitiseTdsActuals(raw.tdsActuals),
     y1: y(raw.y1, d.y1),
     y2: y(raw.y2, d.y2),

@@ -12,7 +12,7 @@ for one CTC year is paid (and taxed) in the next February.
 | --- | --- |
 | Overview | 24-month chart of where pay goes, both bonus-month payslips, and a CTC-year vs FY timeline |
 | Pay timeline | Your pay changes in the first FY as connected, editable cards, plus a colour-coded Apr–Mar band and the hikes that follow |
-| Monthly | Every payslip for each FY: base, HRA, bonus, employer NPS, EPF, PT, TDS, net. Employer NPS goes to your NPS account and is excluded from gross and net pay. Pay changes are marked, actual TDS can be entered, and any refund or tax due at filing is shown |
+| Monthly | Every payslip for each FY: base, HRA, bonus, employer NPS, EPF, PT, share contributions, TDS, net. Employer NPS goes to your NPS account and is excluded from gross and net pay. Pay changes are marked, actual TDS can be entered, and any refund or tax due at filing is shown |
 | CTC | CTC 2026 vs 2027 by component, and how each part reaches you |
 | EPF & NPS | Monthly contributions, running balances with EPF interest and NPS returns, and a 2–40 year projection |
 | Tax | FY vs FY tax build-up, plus the slab-by-slab working and your real marginal rate |
@@ -26,6 +26,7 @@ for one CTC year is paid (and taxed) in the next February.
   The last card carries into later years with the hikes on top. Nothing before April of the first FY is tracked.
 - **Payslip TDS** (Monthly tab → *Enter TDS from your payslips*): type the actual TDS for months you've been paid. The remaining months
   are re-estimated the way payroll does it: the year's projected tax, less TDS so far, spread over the months left.
+- **employee share program** (Monthly tab): enabled by default, this deducts ₹10,000 from after-tax pay each month from January through November 2027. Expected demat credit is January 2028; share value and any tax on allocation or sale are not modelled. The switch can exclude the program for comparison.
 - **Bonus basis** per CTC year: the pre-hike base at the end of the CTC year (default), pro-rated across pay changes, or a custom base.
 - The *this month* card and the "Now" markers follow today's date.
 

@@ -13,7 +13,7 @@ import type { Inputs } from "@/lib/types"
 const chartConfig = {
   net: { label: "In-hand", color: "var(--positive)" },
   tds: { label: "TDS", color: "var(--tax)" },
-  other: { label: "EPF + prof. tax", color: "var(--deduction)" },
+  other: { label: "EPF + prof. tax + shares", color: "var(--deduction)" },
 } satisfies ChartConfig
 
 function MonthlyChart({ model }: { model: Model }) {
@@ -22,7 +22,7 @@ function MonthlyChart({ model }: { model: Model }) {
       month: m.label.replace(/ (\d{2})(\d{2})$/, " '$2"),
       net: Math.round(m.net),
       tds: Math.round(m.salaryTds + m.bonusTds),
-      other: Math.round(m.employeePf + m.professionalTax),
+      other: Math.round(m.employeePf + m.professionalTax + m.shareContribution),
       bonus: m.isBonusMonth,
     }))
   )
@@ -33,7 +33,7 @@ function MonthlyChart({ model }: { model: Model }) {
       <CardHeader>
         <CardTitle>Where each month's pay goes</CardTitle>
         <CardDescription>
-          {model.fy[0].months[0].label} – {model.fy[1].months[11].label}. Bars show gross pay split into what reaches your bank, TDS, and EPF + professional tax. Hover for exact amounts.
+          {model.fy[0].months[0].label} – {model.fy[1].months[11].label}. Bars show gross pay split into what reaches your bank, TDS, and EPF + professional tax + share contributions. Hover for exact amounts.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -78,6 +78,7 @@ function Payslip({ fy }: { fy: FyResult }) {
     ["Gross pay", m.gross, "total"],
     ["Employee EPF", m.employeePf, "sub"],
     ["Professional tax", m.professionalTax, "sub"],
+    ["Share contribution", m.shareContribution, "sub"],
     ["TDS on salary", m.salaryTds, "sub"],
     ["TDS on bonus", m.bonusTds, "sub"],
   ]

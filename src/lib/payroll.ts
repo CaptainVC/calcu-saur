@@ -7,6 +7,8 @@ export const MONTH_LONG = [
   "July", "August", "September", "October", "November", "December",
 ]
 
+export const SHARE_PLAN = { monthlyContribution: 10000, start: "2027-01", end: "2027-11", credit: "Jan 2028" } as const
+
 /** Position of a calendar month (1–12) inside an Apr–Mar financial year (0–11). */
 export const fyIndex = (calendarMonth: number) => (calendarMonth + 8) % 12
 
@@ -158,6 +160,7 @@ export interface MonthRow {
   employerPf: number
   employerNps: number
   professionalTax: number
+  shareContribution: number
   salaryTds: number
   bonusTds: number
   /** TDS for this month comes from a payslip rather than the estimate. */
@@ -192,6 +195,7 @@ export interface FyResult {
   bonusTax: number
   employeePf: number
   professionalTax: number
+  shareContribution: number
   months: MonthRow[]
   actualTdsMonths: number
   totalTds: number
@@ -306,6 +310,11 @@ function buildFy(inputs: Inputs, fyIdx: number, bonus: number, actuals: (number 
     const gross = sums.basic + sums.hra + monthBonus
     const employeePf = sums.basic * rate(inputs.employeePfPct)
     const professionalTax = i === febIdx ? inputs.ptFebruary : inputs.ptMonthly
+    const date = fyMonth(startYear, i)
+    const calendarMonth = `${date.year}-${String(date.month).padStart(2, "0")}`
+    const shareContribution = inputs.sharePlanEnabled && calendarMonth >= SHARE_PLAN.start && calendarMonth <= SHARE_PLAN.end
+      ? SHARE_PLAN.monthlyContribution
+      : 0
     const change = fyIdx === 0 && i > 0 ? periods.find((p) => p.fromMonth === i) : undefined
     return {
       index: i,
@@ -324,11 +333,12 @@ function buildFy(inputs: Inputs, fyIdx: number, bonus: number, actuals: (number 
       employerPf: sums.erPf,
       employerNps: sums.nps,
       professionalTax,
+      shareContribution,
       salaryTds,
       bonusTds,
       tdsActual: actual !== null,
       tdsEstimate: estimate + (i >= bonusIdx && i < bonusIdx + bonusTdsMonths ? bonusTax / bonusTdsMonths : 0),
-      net: gross - employeePf - professionalTax - salaryTds - bonusTds,
+      net: gross - employeePf - professionalTax - shareContribution - salaryTds - bonusTds,
     }
   })
 
@@ -336,8 +346,9 @@ function buildFy(inputs: Inputs, fyIdx: number, bonus: number, actuals: (number 
   const totalTds = sum("salaryTds") + sum("bonusTds")
   const employeePf = sum("employeePf")
   const professionalTax = sum("professionalTax")
+  const shareContribution = sum("shareContribution")
   const salaryCash = annual.basic + annual.hra
-  const takeHome = salaryCash + bonus - employeePf - professionalTax - tax.total
+  const takeHome = salaryCash + bonus - employeePf - professionalTax - shareContribution - tax.total
   const grossIncome = withoutBonus.grossIncome + bonus
 
   return {
@@ -364,6 +375,7 @@ function buildFy(inputs: Inputs, fyIdx: number, bonus: number, actuals: (number 
     bonusTax,
     employeePf,
     professionalTax,
+    shareContribution,
     months,
     actualTdsMonths: months.filter((m) => m.tdsActual).length,
     totalTds,

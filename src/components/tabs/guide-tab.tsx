@@ -56,7 +56,7 @@ export function GuideTab({ inputs, model }: { inputs: Inputs; model: Model }) {
                 <li>Surcharge above ₹50 L (with marginal relief), then {inputs.tax.cessPct}% cess on the total.</li>
               </ol>
               <p className="mt-3">
-                HRA is fully taxable and there is no 80C deduction in the new regime, so employee EPF and professional tax reduce take-home but not taxable income. Employer EPF and gratuity are part of CTC but are not taxed here.
+                HRA is fully taxable and there is no 80C deduction in the new regime, so employee EPF, professional tax and share contributions reduce take-home but not taxable income. Employer EPF and gratuity are part of CTC but are not taxed here.
               </p>
             </AccordionContent>
           </AccordionItem>
@@ -88,6 +88,7 @@ export function GuideTab({ inputs, model }: { inputs: Inputs; model: Model }) {
               <ul className="list-disc space-y-1 pl-5">
                 <li>New tax regime only. No other income (interest, capital gains, rent) and no other deductions.</li>
                 <li>EPF is a flat % of base (no ₹15,000 wage ceiling). Gratuity is shown as a CTC line, not a payout.</li>
+                <li>The employee share program deducts ₹10,000 after tax each month from Jan to Nov 2027. Shares are expected in the demat account in Jan 2028; share value and any tax on allocation or sale are not modelled.</li>
                 <li>Employers differ in how they project TDS. Treat monthly TDS as a close estimate. The annual tax is the number to rely on.</li>
                 <li>Everything stays in this browser (localStorage). Nothing is sent anywhere.</li>
                 <li>This is a planning tool, not tax advice.</li>

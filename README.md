@@ -32,6 +32,7 @@ for one CTC year is paid (and taxed) in the next February.
 - The *this month* card and the "Now" markers follow today's date.
 
 Inputs auto-save to `localStorage`. Saved inputs from the old v1 page are imported on first open.
+Input sections start collapsed on all screen sizes; expand any section to edit its values.
 
 ## Development
 

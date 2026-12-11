@@ -16,10 +16,6 @@ const BONUS_BASES: { value: BonusBasis; label: string }[] = [
   { value: "custom", label: "Custom" },
 ]
 
-// On small screens start collapsed so results stay close to the top.
-const DEFAULT_OPEN =
-  typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches ? ["structure", "y1"] : []
-
 function SectionTitle({ icon: Icon, title, subtitle }: { icon: typeof WalletIcon; title: string; subtitle?: string }) {
   return (
     <span className="flex items-start gap-2.5">
@@ -94,7 +90,7 @@ export function InputsPanel({ api, model, onOpenTimeline }: { api: InputsApi; mo
         <h2 className="text-sm font-semibold">Your inputs</h2>
         <p className="text-xs text-muted-foreground">Tracking starts 1 Apr {inputs.startYear}. Saved in this browser.</p>
       </div>
-      <Accordion multiple defaultValue={DEFAULT_OPEN} className="px-4">
+      <Accordion multiple defaultValue={[]} className="px-4">
         <AccordionItem value="structure">
           <AccordionTrigger className="hover:no-underline">
             <SectionTitle icon={WalletIcon} title="Salary structure" subtitle="Current pay, EPF and gratuity" />

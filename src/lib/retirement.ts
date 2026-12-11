@@ -1,10 +1,6 @@
 import { fyLabel, fyMonth, fyShort, structureAt } from "./payroll"
 import type { Inputs } from "./types"
 
-/** Statutory EPS cap: 8.33% of wages capped at ₹15,000 = ₹1,250 a month. */
-const EPS_WAGE_CEILING = 15000
-const EPS_RATE = 8.33
-const EPS_MAX = 1250
 /** Interest on employee EPF contributions above this per FY is taxable (Section 10(12)). */
 export const EPF_TAX_FREE_CONTRIBUTION = 250000
 
@@ -14,7 +10,6 @@ export interface RetirementMonth {
   basic: number
   employeeEpf: number
   employerEpf: number
-  eps: number
   epfInterest: number
   /** True when the year's accrued interest is credited to the passbook (March). */
   interestCredited: boolean
@@ -31,7 +26,6 @@ export interface RetirementYear {
   basic: number
   employeeEpf: number
   employerEpf: number
-  eps: number
   epfInterest: number
   epfClosing: number
   employerNps: number
@@ -73,7 +67,6 @@ export function buildRetirement(inputs: Inputs): RetirementResult {
       basic: 0,
       employeeEpf: 0,
       employerEpf: 0,
-      eps: 0,
       epfInterest: 0,
       epfClosing: 0,
       employerNps: 0,
@@ -87,11 +80,7 @@ export function buildRetirement(inputs: Inputs): RetirementResult {
       const structure = structureAt(inputs, y * 12 + i)
       const basic = structure.base / 12
       const employeeEpf = (basic * inputs.employeePfPct) / 100
-      const employerTotal = (basic * inputs.employerPfPct) / 100
-      const eps = r.epsEnabled
-        ? Math.min(EPS_MAX, Math.round((Math.min(basic, EPS_WAGE_CEILING) * EPS_RATE) / 100), employerTotal)
-        : 0
-      const employerEpf = employerTotal - eps
+      const employerEpf = (basic * inputs.employerPfPct) / 100
       const employerNps = (basic * structure.employerNpsPct) / 100
 
       // EPFO: interest on each month's opening balance, credited once at the end of March.
@@ -116,7 +105,6 @@ export function buildRetirement(inputs: Inputs): RetirementResult {
         basic,
         employeeEpf,
         employerEpf,
-        eps,
         epfInterest,
         interestCredited: credited,
         epfBalance: epfPrincipal + epfAccrued,
@@ -127,7 +115,6 @@ export function buildRetirement(inputs: Inputs): RetirementResult {
       year.basic += basic
       year.employeeEpf += employeeEpf
       year.employerEpf += employerEpf
-      year.eps += eps
       year.epfInterest += epfInterest
       year.employerNps += employerNps
       year.npsGrowth += npsGrowth

@@ -75,7 +75,7 @@ export function GuideTab({ inputs, model }: { inputs: Inputs; model: Model }) {
             <AccordionTrigger>How EPF and NPS build up</AccordionTrigger>
             <AccordionContent className="text-muted-foreground">
               <ul className="list-disc space-y-1 pl-5">
-                <li>EPF gets {inputs.employeePfPct}% of base from you and {inputs.employerPfPct}% from your employer every month{inputs.retirement.epsEnabled ? ", less ₹1,250 that goes to the EPS pension" : ""}.</li>
+                <li>EPF gets {inputs.employeePfPct}% of base from you and {inputs.employerPfPct}% from your employer every month; EPS diversion is not modelled.</li>
                 <li>EPF interest ({inputs.retirement.epfRatePct}%) is worked out on each month's opening balance and credited once a year in March, as EPFO does.</li>
                 <li>NPS gets {currentPeriod(inputs).employerNpsPct}% of base from your employer and grows at the assumed {inputs.retirement.npsReturnPct}% a year, compounded monthly.</li>
                 <li>The long-term projection repeats the same rules with a {inputs.retirement.futureHikePct}% hike each year after {t.ctc2}.</li>

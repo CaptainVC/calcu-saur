@@ -28,6 +28,7 @@ for one CTC year is paid (and taxed) in the next February.
   are re-estimated the way payroll does it: the year's projected tax, less TDS so far, spread over the months left.
 - **employee share program** (Monthly tab): enabled by default, this deducts ₹10,000 from after-tax pay each month from January through November 2027. Expected demat credit is January 2028; share value and any tax on allocation or sale are not modelled. The switch can exclude the program for comparison.
 - **Bonus basis** per CTC year: the pre-hike base at the end of the CTC year (default), pro-rated across pay changes, or a custom base.
+- **EPF savings** assume the full employer EPF contribution goes into EPF; diversion to EPS is not modelled. Previously saved EPS settings are ignored.
 - The *this month* card and the "Now" markers follow today's date.
 
 Inputs auto-save to `localStorage`. Saved inputs from the old v1 page are imported on first open.

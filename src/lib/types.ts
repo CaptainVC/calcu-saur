@@ -70,8 +70,6 @@ export interface RetirementInputs {
   npsOpening: number
   epfRatePct: number
   npsReturnPct: number
-  /** Route ₹1,250/month of the employer EPF share to the EPS pension scheme. */
-  epsEnabled: boolean
   /** Hike assumed every year after the two modelled CTC years. */
   futureHikePct: number
   /** Number of financial years in the long-term projection, from the first FY. */

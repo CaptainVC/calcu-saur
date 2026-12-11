@@ -137,7 +137,7 @@ export function RetirementTab({ api }: { api: InputsApi }) {
             <TableHeader>
               <TableRow className="hover:bg-transparent">
                 <TableHead colSpan={2} />
-                <TableHead colSpan={ret.epsEnabled ? 5 : 4} className="border-l text-center text-xs text-positive">EPF</TableHead>
+                <TableHead colSpan={4} className="border-l text-center text-xs text-positive">EPF</TableHead>
                 <TableHead colSpan={3} className="border-l text-center text-xs text-bonus">NPS</TableHead>
               </TableRow>
               <TableRow>
@@ -145,7 +145,6 @@ export function RetirementTab({ api }: { api: InputsApi }) {
                 <TableHead className="text-right">Basic</TableHead>
                 <TableHead className="border-l text-right">You</TableHead>
                 <TableHead className="text-right">Employer</TableHead>
-                {ret.epsEnabled && <TableHead className="text-right">EPS</TableHead>}
                 <TableHead className="text-right">Interest</TableHead>
                 <TableHead className="text-right">Balance</TableHead>
                 <TableHead className="border-l text-right">Employer</TableHead>
@@ -165,7 +164,6 @@ export function RetirementTab({ api }: { api: InputsApi }) {
                   <TableCell className="text-right"><Amount value={m.basic} tone="muted" /></TableCell>
                   <TableCell className="border-l text-right"><Amount value={m.employeeEpf} /></TableCell>
                   <TableCell className="text-right"><Amount value={m.employerEpf} /></TableCell>
-                  {ret.epsEnabled && <TableCell className="text-right"><Amount value={m.eps} tone="muted" /></TableCell>}
                   <TableCell className="text-right"><Amount value={m.epfInterest} tone="positive" /></TableCell>
                   <TableCell className="text-right font-medium"><Amount value={m.epfBalance} /></TableCell>
                   <TableCell className="border-l text-right"><Amount value={m.employerNps} /></TableCell>
@@ -180,7 +178,6 @@ export function RetirementTab({ api }: { api: InputsApi }) {
                 <TableCell className="text-right"><Amount value={sum((m) => m.basic)} tone="muted" /></TableCell>
                 <TableCell className="border-l text-right"><Amount value={fy.employeeEpf} /></TableCell>
                 <TableCell className="text-right"><Amount value={fy.employerEpf} /></TableCell>
-                {ret.epsEnabled && <TableCell className="text-right"><Amount value={fy.eps} tone="muted" /></TableCell>}
                 <TableCell className="text-right"><Amount value={fy.epfInterest} tone="positive" /></TableCell>
                 <TableCell className="text-right font-semibold"><Amount value={fy.epfClosing} /></TableCell>
                 <TableCell className="border-l text-right"><Amount value={fy.employerNps} /></TableCell>
@@ -283,6 +280,7 @@ export function RetirementTab({ api }: { api: InputsApi }) {
             <li>EPF is a fixed, declared rate. NPS is market-linked and can't be withdrawn until 60 (Tier I), so its growth is only an estimate.</li>
             <li>Employer EPF + NPS above {inr(inputs.tax.retirementPerqLimit)} in a year is taxed as a perquisite. The Tax tab already includes this.</li>
             <li>EPF uses a flat % of base (no ₹15,000 wage ceiling), the same as the payslips.</li>
+            <li>The full employer EPF contribution goes into EPF; diversion to EPS is not modelled.</li>
           </ul>
         </CardContent>
       </Card>

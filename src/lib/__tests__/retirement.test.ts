@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest"
 import { DEFAULT_INPUTS } from "../defaults"
 import { buildModel, structureAt } from "../payroll"
 import { buildRetirement } from "../retirement"
+import { sanitise } from "../storage"
 import type { Inputs } from "../types"
 
 const close = (a: number, b: number, tol = 0.01) => expect(Math.abs(a - b)).toBeLessThan(tol)
@@ -53,12 +54,12 @@ describe("EPF & NPS accumulation", () => {
     for (const y of r.years) expect(y.epfClosing).toBeGreaterThan(0)
   })
 
-  it("routes ₹1,250/month to EPS when enabled", () => {
-    const off = buildRetirement(DEFAULT_INPUTS)
-    const on = buildRetirement(withRet({ epsEnabled: true }))
-    expect(on.months[0].eps).toBe(1250)
-    close(on.months[0].employerEpf, off.months[0].employerEpf - 1250)
-    expect(on.years[0].epfClosing).toBeLessThan(off.years[0].epfClosing)
+  it("ignores an old saved EPS setting and credits the full employer contribution to EPF", () => {
+    const saved = sanitise({ ...DEFAULT_INPUTS, retirement: { ...DEFAULT_INPUTS.retirement, epsEnabled: true } })
+    const result = buildRetirement(saved)
+    expect(saved.retirement).not.toHaveProperty("epsEnabled")
+    close(result.months[0].employerEpf, result.months[0].basic * saved.employerPfPct / 100)
+    close(result.years[0].employerEpf, buildModel(saved).fy[0].employerPf)
   })
 
   it("follows the pay history: no NPS in April, new role from November", () => {

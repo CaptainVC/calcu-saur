@@ -1,6 +1,6 @@
 import { BriefcaseBusinessIcon, CalendarClockIcon, ChevronRightIcon, PiggyBankIcon, TrendingUpIcon, WalletIcon } from "lucide-react"
 
-import { NumberField, SelectField, SwitchField } from "@/components/fields"
+import { NumberField, SelectField } from "@/components/fields"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Card } from "@/components/ui/card"
 import type { InputsApi } from "@/hooks/use-inputs"
@@ -154,13 +154,6 @@ export function InputsPanel({ api, model, onOpenTimeline }: { api: InputsApi; mo
             <NumberField id="npsOpen" label={`NPS balance on 1 Apr ${inputs.startYear}`} unit="inr" min={0} value={ret.npsOpening} onChange={(v) => setRetirement({ npsOpening: v ?? 0 })} info="Your NPS Tier I value at the start of the first financial year. Zero if corporate NPS started later." />
             <NumberField id="epfRate" label="EPF interest rate" unit="pct" min={0} max={20} value={ret.epfRatePct} onChange={(v) => setRetirement({ epfRatePct: v ?? 0 })} hint="Declared by EPFO each year (8.25% recently)" />
             <NumberField id="npsRet" label="NPS expected return" unit="pct" min={-20} max={30} value={ret.npsReturnPct} onChange={(v) => setRetirement({ npsReturnPct: v ?? 0 })} hint="Market-linked, so this is an assumption" />
-            <SwitchField
-              id="eps"
-              label="Part of employer EPF goes to EPS"
-              checked={ret.epsEnabled}
-              onChange={(v) => setRetirement({ epsEnabled: v })}
-              hint={ret.epsEnabled ? "₹1,250/month goes to the pension scheme, not your EPF balance" : "Off if you joined after Sep 2014 with basic above ₹15,000"}
-            />
           </AccordionContent>
         </AccordionItem>
 

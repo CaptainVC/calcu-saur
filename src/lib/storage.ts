@@ -126,7 +126,6 @@ export function sanitise(raw: unknown): Inputs {
       npsOpening: num(rt.npsOpening, dr.npsOpening),
       epfRatePct: num(rt.epfRatePct, dr.epfRatePct),
       npsReturnPct: num(rt.npsReturnPct, dr.npsReturnPct),
-      epsEnabled: typeof rt.epsEnabled === "boolean" ? rt.epsEnabled : dr.epsEnabled,
       futureHikePct: num(rt.futureHikePct, dr.futureHikePct),
       projectionYears: Math.min(40, Math.max(2, Math.round(num(rt.projectionYears, dr.projectionYears)))),
     },

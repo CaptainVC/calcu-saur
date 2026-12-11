@@ -55,7 +55,8 @@ export function KpiStrip({ inputs, model }: { inputs: Inputs; model: Model }) {
   // Follow today's payslip while inside the modelled years; otherwise show the last month before the hike.
   const nowIdx = currentMonthIndex(inputs)
   const now = nowIdx !== null ? model.fy[Math.floor(nowIdx / 12)].months[nowIdx % 12] : fy1.months[Math.max(0, k - 1)]
-  const afterHike = fy2.months[0]
+  // The hike lands inside FY1 (Jan–Mar); skip the bonus month so the figure is a regular payslip.
+  const afterHike = fy1.months.find((m, i) => i >= k && !m.isBonusMonth) ?? fy2.months[0]
   const bonusMonth = fy1.months.find((m) => m.isBonusMonth)!
   const ctcChange = model.ctc[1].ctc / model.ctc[0].ctc - 1
   const monthChange = afterHike.net - now.net

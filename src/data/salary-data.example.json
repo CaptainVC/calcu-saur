@@ -1,0 +1,59 @@
+{
+  "startYear": 2026,
+  "payPeriods": [
+    { "fromMonth": 0, "label": "Previous role", "base": 800000, "hraPct": 88, "employerNpsPct": 0, "targetBonusPct": 33 },
+    { "fromMonth": 1, "label": "Corporate NPS starts", "base": 800000, "hraPct": 74, "employerNpsPct": 14, "targetBonusPct": 33 },
+    { "fromMonth": 7, "label": "New role", "base": 1100000, "hraPct": 74, "employerNpsPct": 14, "targetBonusPct": 33 }
+  ],
+  "employerPfPct": 12,
+  "employeePfPct": 12,
+  "gratuityPct": 4.8,
+  "ptMonthly": 200,
+  "ptFebruary": 200,
+  "hikeMonth": 2,
+  "bonusMonth": 2,
+  "bonusTdsMode": "single",
+  "sharePlanEnabled": true,
+  "tdsActuals": [
+    [null, null, null, null, null, null, null, null, null, null, null, null],
+    [null, null, null, null, null, null, null, null, null, null, null, null]
+  ],
+  "y1": { "bonusBasis": "yearEnd", "bonusBase": null, "companyScore": 1.5, "ratingFactor": 1, "hikePct": 8 },
+  "y2": { "bonusBasis": "yearEnd", "bonusBase": null, "companyScore": 1.5, "ratingFactor": 1, "hikePct": 8 },
+  "tax": {
+    "standardDeduction": 75000,
+    "cessPct": 4,
+    "rebateIncomeLimit": 1200000,
+    "rebateMax": 60000,
+    "npsDeductionCapPct": 14,
+    "retirementPerqLimit": 750000,
+    "slabs": [
+      { "upTo": 400000, "rate": 0 },
+      { "upTo": 800000, "rate": 5 },
+      { "upTo": 1200000, "rate": 10 },
+      { "upTo": 1600000, "rate": 15 },
+      { "upTo": 2000000, "rate": 20 },
+      { "upTo": 2400000, "rate": 25 },
+      { "upTo": null, "rate": 30 }
+    ],
+    "surcharge": [
+      { "above": 5000000, "rate": 10 },
+      { "above": 10000000, "rate": 15 },
+      { "above": 20000000, "rate": 25 }
+    ]
+  },
+  "scenarios": {
+    "hikes": "8, 10, 12",
+    "ratings": "1, 1.33",
+    "companyScores": "1.5",
+    "applyToNextYear": false
+  },
+  "retirement": {
+    "epfOpening": 400000,
+    "npsOpening": 0,
+    "epfRatePct": 8.25,
+    "npsReturnPct": 10,
+    "futureHikePct": 8,
+    "projectionYears": 10
+  }
+}

@@ -9,6 +9,10 @@ lerna-debug.log*
 
 node_modules
 dist
+
+# Personal data and the build that embeds it: local only
+src/data/salary-data.json
+salary-calculator.html
 dist-ssr
 *.local
 

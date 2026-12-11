@@ -88,7 +88,7 @@ export interface Inputs {
   hikeMonth: PayoutMonth
   bonusMonth: PayoutMonth
   bonusTdsMode: BonusTdsMode
-  /** Include the Jan–Nov 2027 employee share contributions. */
+  /** Include the Jan–Nov 2027 employee share program contributions. */
   sharePlanEnabled: boolean
   /** Actual TDS from payslips per month (Apr … Mar) for each modelled FY; `null` = estimate. */
   tdsActuals: [(number | null)[], (number | null)[]]

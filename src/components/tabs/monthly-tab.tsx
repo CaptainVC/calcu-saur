@@ -86,7 +86,7 @@ export function MonthlyTab({ api, model }: { api: InputsApi; model: Model }) {
           <div className="rounded-lg border border-dashed px-3 py-2">
             <SwitchField
               id="share-plan"
-              label="employee share program"
+              label="Employee share program"
               checked={api.inputs.sharePlanEnabled}
               onChange={(enabled) => api.set("sharePlanEnabled", enabled)}
               hint={`${inr(SHARE_PLAN.monthlyContribution)} per month from Jan to Nov 2027, after tax. Shares are expected in your demat account in ${SHARE_PLAN.credit}; their value is not modelled.`}

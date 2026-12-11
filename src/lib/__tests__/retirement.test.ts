@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest"
 
-import { DEFAULT_INPUTS } from "../defaults"
+import { DEFAULT_INPUTS, DEFAULT_PAY_PERIODS } from "../defaults"
 import { buildModel, structureAt } from "../payroll"
 import { buildRetirement } from "../retirement"
 import { sanitise } from "../storage"
 import type { Inputs } from "../types"
 
 const close = (a: number, b: number, tol = 0.01) => expect(Math.abs(a - b)).toBeLessThan(tol)
+const NEW = DEFAULT_PAY_PERIODS[2].base
 const withRet = (patch: Partial<Inputs["retirement"]>, rest: Partial<Inputs> = {}): Inputs => ({
   ...DEFAULT_INPUTS,
   ...rest,
@@ -65,17 +66,17 @@ describe("EPF & NPS accumulation", () => {
   it("follows the pay history: no NPS in April, new role from November", () => {
     const r = buildRetirement(DEFAULT_INPUTS)
     expect(r.months[0].employerNps).toBe(0)
-    close(r.months[1].employerNps, (600000 / 12) * 0.14)
-    close(r.months[7].employeeEpf, (900000 / 12) * 0.12)
+    close(r.months[1].employerNps, (DEFAULT_PAY_PERIODS[0].base / 12) * 0.14)
+    close(r.months[7].employeeEpf, (NEW / 12) * 0.12)
   })
 
   it("applies future hikes after the two modelled CTC years", () => {
     const inputs = withRet({ futureHikePct: 10 })
     const feb = 10
-    close(structureAt(inputs, 12 + feb).base, 900000 * 1.08 * 1.08)
-    close(structureAt(inputs, 24 + feb).base, 900000 * 1.08 * 1.08 * 1.1)
-    close(structureAt(inputs, 36 + feb).base, 900000 * 1.08 * 1.08 * 1.1 * 1.1)
+    close(structureAt(inputs, 12 + feb).base, NEW * 1.08 * 1.08)
+    close(structureAt(inputs, 24 + feb).base, NEW * 1.08 * 1.08 * 1.1)
+    close(structureAt(inputs, 36 + feb).base, NEW * 1.08 * 1.08 * 1.1 * 1.1)
     const r = buildRetirement({ ...inputs, retirement: { ...inputs.retirement, projectionYears: 4 } })
-    close(r.months[24 + feb].basic, (900000 * 1.08 * 1.08 * 1.1) / 12)
+    close(r.months[24 + feb].basic, (NEW * 1.08 * 1.08 * 1.1) / 12)
   })
 })
